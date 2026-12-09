@@ -1,6 +1,6 @@
 package eventregistrationmanager;
 
-public class ParticipantArray {
+public class ParticipantArray implements java.io.Serializable {
 
     private Participant[] participants;
     private int count;
@@ -9,6 +9,22 @@ public class ParticipantArray {
         participants = new Participant[100];
         count = 0;
     }
+    public void bubbleSortByName() {
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = 0; j < count - i - 1; j++) {
+
+            if (participants[j].getFullName()
+                    .compareToIgnoreCase(participants[j + 1].getFullName()) > 0) {
+
+                Participant temp = participants[j];
+
+                participants[j] = participants[j + 1];
+
+                participants[j + 1] = temp;
+            }
+        }
+    }
+}
     public boolean addParticipant(Participant participant) {
 
         if (participant == null || count >= participants.length
@@ -133,6 +149,12 @@ public class ParticipantArray {
 }
         public boolean isFull() {
     return count == participants.length;
+}
+        public void clearAll() {
+    for (int i = 0; i < count; i++) {
+        participants[i] = null;
+    }
+    count = 0;
 }
 }
     
