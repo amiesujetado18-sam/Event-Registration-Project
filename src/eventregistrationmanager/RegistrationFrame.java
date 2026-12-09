@@ -5,12 +5,14 @@ public class RegistrationFrame extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistrationFrame.class.getName());
     
     private ParticipantArray participantArray = new ParticipantArray();
+    private ParticipantArray deletedArray = new ParticipantArray();
 
-    public RegistrationFrame() {
-        initComponents();
-        setSize(900, 700);
-        setLocationRelativeTo(null);
-    }
+  public RegistrationFrame() {
+    initComponents();
+    loadData();
+    setSize(900,750);
+    setLocationRelativeTo(null);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -22,6 +24,7 @@ public class RegistrationFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel2 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
@@ -48,20 +51,30 @@ public class RegistrationFrame extends javax.swing.JFrame {
         participantTable = new javax.swing.JTable();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
-        statusComboBox = new javax.swing.JComboBox<>();
         updateButton = new javax.swing.JButton();
+        Deletebtn = new javax.swing.JButton();
+        jPanel4 = new javax.swing.JPanel();
+        deletedTable = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        restoreButton = new javax.swing.JButton();
+        deletePermanentlyButton = new javax.swing.JButton();
+        emptyBinButton = new javax.swing.JButton();
+        statusComboBox = new javax.swing.JComboBox<>();
+        sortButton = new javax.swing.JButton();
 
         jLabel2.setText("jLabel2");
 
+        jTextField1.setText("jTextField1");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Event Registration Manager");
-        setPreferredSize(new java.awt.Dimension(800, 400));
         setSize(new java.awt.Dimension(800, 400));
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         jLabel1.setText("EVENT REGISTRATION MANAGER");
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Participant Registration"));
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Participant Registration", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 0, 12))); // NOI18N
+        jPanel2.setPreferredSize(new java.awt.Dimension(859, 770));
 
         jLabel3.setText("Participant ID:");
 
@@ -128,7 +141,8 @@ public class RegistrationFrame extends javax.swing.JFrame {
             }
         });
 
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder("Registered Participants"));
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Registered Participants", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 0, 12))); // NOI18N
+        jPanel3.setPreferredSize(new java.awt.Dimension(807, 495));
 
         searchIdField.setText("Search Participant ID:");
 
@@ -150,15 +164,100 @@ public class RegistrationFrame extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Participant ID", "Full Name", "Email", "Type", "Student ID / Organization", "Course", "Status"
+                "Participant ID", "Full Name", "Email", "Type", "Student ID / Organization", "Course", "status"
             }
         ));
         jScrollPane1.setViewportView(participantTable);
 
         jLabel11.setText("New Registration Status:");
+
+        updateButton.setText("Update Status");
+        updateButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                updateButtonActionPerformed(evt);
+            }
+        });
+
+        Deletebtn.setText("Delete Participant");
+        Deletebtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DeletebtnActionPerformed(evt);
+            }
+        });
+
+        jPanel4.setBackground(new java.awt.Color(240, 240, 240));
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Recently Deleted Participants", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 0, 12))); // NOI18N
+        jPanel4.setPreferredSize(new java.awt.Dimension(468, 173));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Participant ID", "Full Name", "Email", "Type", "Deleted on", "Status"
+            }
+        ));
+        deletedTable.setViewportView(jTable1);
+
+        restoreButton.setText("Restore Participant");
+        restoreButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                restoreButtonActionPerformed(evt);
+            }
+        });
+
+        deletePermanentlyButton.setText("Delete Permanently");
+        deletePermanentlyButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                deletePermanentlyButtonActionPerformed(evt);
+            }
+        });
+
+        emptyBinButton.setText("Empty Bin");
+        emptyBinButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                emptyBinButtonActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(deletedTable, javax.swing.GroupLayout.DEFAULT_SIZE, 726, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(restoreButton)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(deletePermanentlyButton)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(emptyBinButton)))
+                .addContainerGap())
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(deletedTable, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(4, 4, 4)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(restoreButton)
+                    .addComponent(deletePermanentlyButton)
+                    .addComponent(emptyBinButton))
+                .addContainerGap(24, Short.MAX_VALUE))
+        );
 
         statusComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pending", "Approved", "Cancelled" }));
         statusComboBox.addActionListener(new java.awt.event.ActionListener() {
@@ -167,10 +266,10 @@ public class RegistrationFrame extends javax.swing.JFrame {
             }
         });
 
-        updateButton.setText("Update Status");
-        updateButton.addActionListener(new java.awt.event.ActionListener() {
+        sortButton.setText("Sort by Name (A-Z)");
+        sortButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                updateButtonActionPerformed(evt);
+                sortButtonActionPerformed(evt);
             }
         });
 
@@ -182,22 +281,30 @@ public class RegistrationFrame extends javax.swing.JFrame {
                 .addGap(26, 26, 26)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(49, 49, 49)
-                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 753, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(searchIdField, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchButton))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(searchIdField, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(searchButton)
+                                .addGap(26, 26, 26)
+                                .addComponent(sortButton))
+                            .addComponent(jScrollPane1)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGap(49, 49, 49)
+                                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 742, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(29, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(47, 47, 47)
+                        .addComponent(updateButton)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(statusComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(updateButton)))
-                .addContainerGap(17, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Deletebtn)
+                        .addGap(42, 42, 42))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -206,15 +313,19 @@ public class RegistrationFrame extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(searchIdField)
                     .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(searchButton))
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(searchButton)
+                    .addComponent(sortButton))
+                .addGap(2, 2, 2)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(updateButton)
+                    .addComponent(Deletebtn)
                     .addComponent(jLabel11)
-                    .addComponent(statusComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(updateButton))
-                .addGap(91, 91, 91)
+                    .addComponent(statusComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(78, 78, 78)
                 .addComponent(jLabel10))
         );
 
@@ -222,17 +333,6 @@ public class RegistrationFrame extends javax.swing.JFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(275, 275, 275)
-                        .addComponent(registerButton)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(clearButton))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(8, 8, 8)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
@@ -265,6 +365,16 @@ public class RegistrationFrame extends javax.swing.JFrame {
                             .addComponent(studentIdField, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(organizationField, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(typeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(286, 286, 286)
+                .addComponent(registerButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(clearButton)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(27, Short.MAX_VALUE)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -295,13 +405,13 @@ public class RegistrationFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
                     .addComponent(typeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(31, 31, 31)
+                .addGap(8, 8, 8)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(clearButton)
-                    .addComponent(registerButton))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 358, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(67, 67, 67))
+                    .addComponent(registerButton)
+                    .addComponent(clearButton))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(218, 218, 218))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -309,23 +419,22 @@ public class RegistrationFrame extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(22, 22, 22))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(292, 292, 292))))
+                .addContainerGap(295, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(292, 292, 292))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(93, 93, 93))
         );
 
         pack();
@@ -387,6 +496,7 @@ if (participantArray.addParticipant(participant)) {
     javax.swing.JOptionPane.showMessageDialog(this,
             "Participant registered successfully!");
     refreshTable();
+    saveData();
 } else {
     javax.swing.JOptionPane.showMessageDialog(this,
             "Registration failed. The ID may already exist or the array is full.");
@@ -459,6 +569,7 @@ typeComboBox.setSelectedIndex(0);
             "Registration status updated successfully!");
 
     refreshTable();
+    saveData();
 
 } else {
 
@@ -466,6 +577,156 @@ typeComboBox.setSelectedIndex(0);
             "Participant not found.");
 }
     }//GEN-LAST:event_updateButtonActionPerformed
+
+    private void DeletebtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeletebtnActionPerformed
+        // TODO add your handling code here:
+       int row = participantTable.getSelectedRow();
+
+        if (row == -1) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Please select a participant.");
+    return;
+    }
+
+    String id = participantTable.getValueAt(row, 0).toString();
+
+    Participant participant = participantArray.searchById(id);
+
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(
+    this,
+    "Move this participant to Recently Deleted?",
+    "Confirm Delete",
+    javax.swing.JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+
+    if (deletedArray.addParticipant(participant)) {
+        
+        participant.setDeletedOn(java.time.LocalDateTime.now());
+
+        participantArray.deleteParticipant(id);
+
+        refreshTable();
+        refreshDeletedTable();
+        saveData();
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Participant moved to Recently Deleted!");
+       
+
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Unable to move participant to Recently Deleted.");
+    }
+}
+    }//GEN-LAST:event_DeletebtnActionPerformed
+
+    private void restoreButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_restoreButtonActionPerformed
+        // TODO add your handling code here:
+        
+int selectedRow = jTable1.getSelectedRow();
+
+if (selectedRow == -1) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Please select a participant to restore.");
+    return;
+}
+
+String id = jTable1.getValueAt(selectedRow, 0).toString();
+
+Participant participant = deletedArray.searchById(id);
+
+if (participant != null) {
+
+    if (participantArray.addParticipant(participant)) {
+
+        deletedArray.deleteParticipant(id);
+
+        refreshTable();
+        saveData();
+        refreshDeletedTable();
+       
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Participant restored successfully!");
+
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Unable to restore participant. The ID may already exist or the active list is full.");
+    }
+}
+
+    }//GEN-LAST:event_restoreButtonActionPerformed
+
+    private void emptyBinButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emptyBinButtonActionPerformed
+        // TODO add your handling code here:
+        if (deletedArray.getCount() == 0) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "The bin is already empty.");
+    return;
+}
+
+int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+    "Are you sure you want to permanently delete all participants in the bin?",
+    "Confirm Empty Bin",
+    javax.swing.JOptionPane.YES_NO_OPTION);
+
+if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+
+    deletedArray.clearAll();
+
+    refreshDeletedTable();
+    saveData();
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Bin emptied successfully!");
+}
+    }//GEN-LAST:event_emptyBinButtonActionPerformed
+
+    private void deletePermanentlyButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deletePermanentlyButtonActionPerformed
+        // TODO add your handling code here:
+        
+int selectedRow = jTable1.getSelectedRow();
+
+if (selectedRow == -1) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Please select a participant to delete permanently.");
+    return;
+}
+
+String id = jTable1.getValueAt(selectedRow, 0).toString();
+
+int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+    "Are you sure you want to permanently delete this participant?",
+    "Confirm Permanent Deletion",
+    javax.swing.JOptionPane.YES_NO_OPTION);
+
+if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+
+    if (deletedArray.deleteParticipant(id)) {
+
+        saveData();
+        refreshDeletedTable();
+        
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Participant permanently deleted!");
+
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Participant not found.");
+    }
+}
+
+    }//GEN-LAST:event_deletePermanentlyButtonActionPerformed
+
+    private void sortButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sortButtonActionPerformed
+        // TODO add your handling code here:
+        participantArray.bubbleSortByName();
+    refreshTable();
+    saveData();
+    }//GEN-LAST:event_sortButtonActionPerformed
         
     private void refreshTable() {
 
@@ -507,8 +768,51 @@ typeComboBox.setSelectedIndex(0);
             course,
             p.getRegistrationStatus()
         });
+    }  
+}
+    
+
+private void refreshDeletedTable() {
+
+    javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    model.setRowCount(0);
+
+    java.time.format.DateTimeFormatter formatter =
+            java.time.format.DateTimeFormatter.ofPattern(
+                    "MMM dd, yyyy hh:mm a");
+
+    for (int i = 0; i < deletedArray.getCount(); i++) {
+
+        Participant p = deletedArray.getParticipant(i);
+
+        String type;
+
+        if (p instanceof StudentParticipant) {
+            type = "Student";
+        } else {
+            type = "Guest";
+        }
+
+        String deletedDate = "—";
+
+        if (p.getDeletedOn() != null) {
+            deletedDate = p.getDeletedOn().format(formatter);
+        }
+
+        model.addRow(new Object[]{
+            p.getParticipantId(),
+            p.getFullName(),
+            p.getEmail(),
+            type,
+            deletedDate,
+            p.getRegistrationStatus()
+        });
     }
 }
+
+    
     /**
      * @param args the command line arguments
      */
@@ -535,9 +839,13 @@ typeComboBox.setSelectedIndex(0);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Deletebtn;
     private javax.swing.JButton clearButton;
     private javax.swing.JTextField courseField;
+    private javax.swing.JButton deletePermanentlyButton;
+    private javax.swing.JScrollPane deletedTable;
     private javax.swing.JTextField emailField;
+    private javax.swing.JButton emptyBinButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -551,19 +859,62 @@ typeComboBox.setSelectedIndex(0);
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField nameField;
     private javax.swing.JTextField organizationField;
     private javax.swing.JTextField participantIdField;
     private javax.swing.JTable participantTable;
     private javax.swing.JButton registerButton;
+    private javax.swing.JButton restoreButton;
     private javax.swing.JButton searchButton;
     private javax.swing.JTextField searchField;
     private javax.swing.JLabel searchIdField;
+    private javax.swing.JButton sortButton;
     private javax.swing.JComboBox<String> statusComboBox;
     private javax.swing.JTextField studentIdField;
     private javax.swing.JComboBox<String> typeComboBox;
     private javax.swing.JButton updateButton;
     // End of variables declaration//GEN-END:variables
+
+    private void saveData() {
+    try (java.io.ObjectOutputStream out =
+            new java.io.ObjectOutputStream(
+                new java.io.FileOutputStream("participants.dat"))) {
+
+        out.writeObject(participantArray);
+        out.writeObject(deletedArray);
+
+    } catch (java.io.IOException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error saving participant data: " + e.getMessage());
+    }
 }
+
+private void loadData() {
+    java.io.File file = new java.io.File("participants.dat");
+
+    if (!file.exists()) {
+        return;
+    }
+
+    try (java.io.ObjectInputStream in =
+            new java.io.ObjectInputStream(
+                new java.io.FileInputStream(file))) {
+
+        participantArray = (ParticipantArray) in.readObject();
+        deletedArray = (ParticipantArray) in.readObject();
+
+        refreshTable();
+        refreshDeletedTable();
+
+    } catch (java.io.IOException | ClassNotFoundException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error loading participant data: " + e.getMessage());
+    }
+}
+}
+
 
